@@ -1,0 +1,14 @@
+name: GA tag check
+on: [push, pull_request]
+jobs:
+  ga-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every top-level page has the GA4 tag
+        run: |
+          missing=0
+          for f in *.html; do
+            if ! grep -q "G-YS6G7C6FF1" "$f"; then echo "Missing GA4 tag: $f"; missing=1; fi
+          done
+          exit $missing
