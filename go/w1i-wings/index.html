@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Order | Aura Thai</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/go/destination.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YS6G7C6FF1"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+var slug="w1i-wings",dest=(window.auraDest?window.auraDest(slug):window.AURA_ORDER_URL)||"https://order.online/business/aura-thai-408440",done=false;
+function go(){if(!done){done=true;location.replace(dest);}}
+gtag('js',new Date());
+gtag('config','G-YS6G7C6FF1',{campaign_source:'poster',campaign_medium:'qr',campaign_name:slug});
+gtag('event','qr_scan',{poster_spot:slug,event_callback:go,event_timeout:1200});
+setTimeout(go,1500);
+</script></head>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<p>Taking you to Aura Thai&hellip;</p>
+<p><a href="https://order.online/business/aura-thai-408440" onclick="this.href=dest">Tap here if it doesn't open</a> or call (562) 426-3000.</p>
+</body></html>
