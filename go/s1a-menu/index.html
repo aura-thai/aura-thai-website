@@ -1,20 +1,97 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Order | Aura Thai</title>
+<title>Menu | Aura Thai</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E4572E">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <script src="/go/destination.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YS6G7C6FF1"></script>
 <script>
+// Menu stand landing page (Dec 3, 2026). Printed QR -> aurathai.com/go/s1a-menu -> this page.
+// Every tap is a GA4 event with poster_spot = s1a-menu so we can see what people want.
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-var slug="s1a-menu",dest=(window.auraDest?window.auraDest(slug):window.AURA_ORDER_URL)||"https://order.online/business/aura-thai-408440",done=false;
-function go(){if(!done){done=true;location.replace(dest);}}
+var slug="s1a-menu",dest=(window.auraDest?window.auraDest(slug):window.AURA_ORDER_URL)||"https://order.online/business/aura-thai-408440";
 gtag('js',new Date());
 gtag('config','G-YS6G7C6FF1',{campaign_source:'poster',campaign_medium:'qr',campaign_name:slug});
-gtag('event','qr_scan',{poster_spot:slug,event_callback:go,event_timeout:1200});
-setTimeout(go,1500);
-</script></head>
-<body style="font-family:sans-serif;text-align:center;padding:40px">
-<p>Taking you to Aura Thai&hellip;</p>
-<p><a href="https://order.online/business/aura-thai-408440" onclick="this.href=dest">Tap here if it doesn't open</a> or call (562) 426-3000.</p>
+gtag('event','qr_scan',{poster_spot:slug});
+function track(name,url,newTab){
+  var gone=false;function go(){if(gone||!url)return;gone=true;if(newTab){window.open(url,'_blank','noopener');}else{location.href=url;}}
+  gtag('event',name,{poster_spot:slug,event_callback:newTab?undefined:go,event_timeout:800});
+  if(newTab){go();}else{setTimeout(go,900);}
+}
+</script>
+<style>
+:root{--bg:#E4572E;--cream:#FFF6E0;--char:#2A2826;--yel:#FFC83D;--blue:#1F4FBF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 40px}
+.top{background:var(--blue);color:var(--cream);text-align:center;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;padding:9px 6px}
+header{text-align:center;padding:18px 0 6px}
+header img{height:58px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:64px;line-height:.95;margin:10px 0 4px;color:var(--yel);text-shadow:4px 4px 0 var(--char),-2px -2px 0 var(--char),2px -2px 0 var(--char),-2px 2px 0 var(--char)}
+.sub{font-size:16px;margin:0 0 18px;opacity:.95}
+.btn{display:block;width:100%;text-decoration:none;border:4px solid var(--char);border-radius:18px;padding:16px 18px;margin:0 0 14px;box-shadow:6px 7px 0 #141414;text-align:left;cursor:pointer;font:inherit}
+.btn:active{transform:translate(3px,4px);box-shadow:3px 3px 0 #141414}
+.btn b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.02em;line-height:1.05}
+.btn span{display:block;font-size:15px;margin-top:4px}
+.order{background:var(--yel);color:var(--char)}
+.watch{background:var(--cream);color:var(--char)}
+.save{background:var(--cream);color:var(--char)}
+.ig{display:block;text-align:center;color:var(--cream);font-weight:700;font-size:16px;margin:6px 0 26px;text-decoration:underline;text-underline-offset:4px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;margin:8px 0 12px;color:var(--cream);text-shadow:3px 3px 0 var(--char)}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vid{position:relative;aspect-ratio:9/16;border:3px solid var(--char);border-radius:14px;overflow:hidden;background:#000;cursor:pointer;padding:0}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .lbl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font:700 14px/1.2 system-ui,sans-serif;padding:26px 8px 8px;text-align:left}
+.vid .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--yel);border:3px solid var(--char);display:grid;place-items:center}
+.vid iframe{width:100%;height:100%;border:0}
+footer{text-align:center;font-size:15px;line-height:1.6;margin-top:28px}
+footer a{color:var(--cream)}
+</style></head>
+<body>
+<div class="top">BIXBY KNOLLS' THAI KITCHEN · SINCE 2011</div>
+<div class="wrap">
+  <header><img src="/logo.webp" alt="Aura Thai"></header>
+  <h1>NOW SHOWING</h1>
+  <p class="sub">Hungry now, or saving us for later? Pick one.</p>
+
+  <a class="btn order" href="https://order.online/business/aura-thai-408440" onclick="event.preventDefault();track('tap_order',dest,false)">
+    <b>ORDER NOW</b><span>Full menu + prices · pickup or delivery</span></a>
+
+  <a class="btn watch" href="#dishes" onclick="gtag('event','tap_watch',{poster_spot:slug})">
+    <b>WATCH OUR DISHES</b><span>Short videos · perfect while you wait</span></a>
+
+  <a class="btn save" href="https://www.google.com/maps/search/?api=1&query=Aura+Thai+4085+Atlantic+Ave+Long+Beach+CA" onclick="event.preventDefault();track('tap_save_maps',this.href,true)">
+    <b>SAVE FOR LATER</b><span>Opens Google Maps · tap <u>Save</u> so we're on your map</span></a>
+
+  <a class="ig" href="https://www.instagram.com/aurathailb/" onclick="event.preventDefault();track('tap_instagram',this.href,true)">Follow @aurathailb for deals + new dishes</a>
+
+  <h2 id="dishes">WATCH WHILE YOU WAIT</h2>
+  <div class="vids">
+    <button class="vid" data-id="9g7Ribl7zN0" data-t="Firecracker Wings"><img src="https://img.youtube.com/vi/9g7Ribl7zN0/hqdefault.jpg" alt="Firecracker Wings video" loading="lazy"><span class="play">▶</span></button>
+    <button class="vid" data-id="ruD5eCUOjm8" data-t="Orange Chicken"><img src="https://img.youtube.com/vi/ruD5eCUOjm8/hqdefault.jpg" alt="Orange Chicken video" loading="lazy"><span class="play">▶</span></button>
+    <button class="vid" data-id="gwcrGApDFr0" data-t="Curry Noodle Soup"><img src="https://img.youtube.com/vi/gwcrGApDFr0/hqdefault.jpg" alt="Curry Noodle Soup video" loading="lazy"><span class="play">▶</span></button>
+    <button class="vid" data-id="bvFZjg6uGYA" data-t="Eggplant"><img src="https://img.youtube.com/vi/bvFZjg6uGYA/hqdefault.jpg" alt="Eggplant video" loading="lazy"><span class="play">▶</span></button>
+  </div>
+
+  <a class="btn order" style="margin-top:22px" href="https://order.online/business/aura-thai-408440" onclick="event.preventDefault();track('tap_order_after_video',dest,false)">
+    <b>LOOKS GOOD? ORDER NOW</b><span>Full menu + prices</span></a>
+
+  <footer>
+    4085 Atlantic Ave · Long Beach<br>
+    Open daily 11am–9pm · <a href="tel:+15624263000" onclick="gtag('event','tap_call',{poster_spot:slug})">(562) 426-3000</a>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('.vid').forEach(function(b){
+  b.addEventListener('click',function(){
+    if(b.querySelector('iframe'))return;
+    gtag('event','video_play',{poster_spot:slug,video_title:b.dataset.t});
+    b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+b.dataset.t+'"></iframe>';
+  });
+});
+</script>
 </body></html>
